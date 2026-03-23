@@ -220,6 +220,8 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--i
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
 }
 .kpi-trend-label {
   font-family: 'DM Mono', monospace;
@@ -480,14 +482,14 @@ function renderKPI() {
   html += "<div class='kpi-card'>";
   html += "<div class='kpi-top-label'><div class='kpi-dot'></div><div class='kpi-metric-name'>Median Revenue PSF</div></div>";
   html += "<div class='kpi-bench-block'><div class='kpi-bench-label'>Benchmark</div><div class='kpi-big-number'>$" + d.revPSF + "</div></div>";
-  html += "<div class='kpi-trend-block'><div class='kpi-trend-label'>YoY Growth</div><div class='kpi-trend-value " + upDown1 + "'>" + arrow1 + " " + fmtPct(d.revYoy) + "</div></div>";
+  html += "<div class='kpi-trend-block'><div class='kpi-trend-label'>Growth</div><div class='kpi-trend-value " + upDown1 + "'>" + arrow1 + " " + fmtPct(d.revYoy) + "</div></div>";
   html += "<div class='kpi-context'>" + ctx1 + "</div>";
   html += "</div>";
 
   html += "<div class='kpi-card'>";
   html += "<div class='kpi-top-label'><div class='kpi-dot'></div><div class='kpi-metric-name'>Avg Check (Per Person)</div></div>";
   html += "<div class='kpi-bench-block'><div class='kpi-bench-label'>Benchmark</div><div class='kpi-big-number'>$" + d.checkAvg + "</div></div>";
-  html += "<div class='kpi-trend-block'><div class='kpi-trend-label'>YoY Growth</div><div class='kpi-trend-value " + upDown2 + "'>" + arrow2 + " " + fmtPct(d.checkYoy) + "</div></div>";
+  html += "<div class='kpi-trend-block'><div class='kpi-trend-label'>Growth</div><div class='kpi-trend-value " + upDown2 + "'>" + arrow2 + " " + fmtPct(d.checkYoy) + "</div></div>";
   html += "<div class='kpi-context'>" + ctx2 + "</div>";
   html += "</div>";
 
