@@ -7,130 +7,319 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #F2EDE4;
-  --card: #FDFAF6;
-  --red: #A0522D;
-  --red-light: #F0E8DF;
-  --ink: #2C2416;
-  --ink-mid: #7A6E62;
-  --ink-light: #AFA89F;
-  --border: #E2D9CC;
-  --up: #4A7C59;
-  --up-bg: #E8F1EB;
-  --down: #A0522D;
-  --down-bg: #F0E8DF;
+  --red:       #9c4a2e;
+  --red-light: #f5ece8;
+  --red-muted: #d9b4a3;
+  --ink:       #1a1a1a;
+  --ink-mid:   #5a5a5a;
+  --ink-light: #9a9a9a;
+  --rule:      #e4e0db;
+  --bg:        #f4f1ed;
+  --card:      #ffffff;
+  --up:        #2A7A4B;
+  --up-bg:     #e8f1eb;
+  --down:      #9c4a2e;
+  --down-bg:   #f5ece8;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
 
-.topbar{height:52px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px;position:sticky;top:0;z-index:200;}
-.logo{font-family:'Playfair Display',serif;font-size:19px;font-weight:500;color:var(--red);font-style:italic;letter-spacing:-.01em;}
-.topbar-sep{width:1px;height:20px;background:var(--border);flex-shrink:0;}
-.topbar-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-light);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
-.topbar-pill{margin-left:auto;background:var(--red-light);color:var(--red);font-family:'DM Mono',monospace;font-size:10px;font-weight:500;padding:4px 10px;border-radius:4px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
-
-.main{max-width:1000px;margin:0 auto;padding:24px 20px 60px;}
-
-/* FILTER BAR */
-.filter-bar{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
-.filter-controls{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
-.filter-group{display:flex;flex-direction:column;gap:5px;}
-.filter-label{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-light);font-weight:500;}
-.filter-select{padding:7px 30px 7px 10px;font-size:13px;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236B6B6B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;transition:border-color .15s;min-width:160px;}
-.filter-select:focus{outline:none;border-color:var(--red);}
-.concept-toggles{display:flex;gap:4px;flex-wrap:wrap;}
-.concept-btn{padding:7px 12px;font-size:12px;font-weight:500;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:var(--bg);color:var(--ink-mid);font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap;}
-.concept-btn:hover{border-color:var(--red);color:var(--red);}
-.concept-btn.active{background:var(--red);border-color:var(--red);color:#fff;}
-.filter-divider{width:1px;height:40px;background:var(--border);flex-shrink:0;align-self:center;}
-.filter-apply-row{border-top:1px solid var(--border);padding-top:14px;display:flex;justify-content:center;}
-.apply-btn{padding:10px 44px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;background:var(--red);color:#fff;border:none;border-radius:6px;cursor:pointer;transition:all .15s;letter-spacing:.01em;}
-.apply-btn:hover{background:#8B4226;transform:translateY(-1px);box-shadow:0 3px 10px rgba(160,82,45,.25);}
-.apply-btn:active{transform:translateY(0);}
-.apply-btn:disabled{background:var(--ink-light);cursor:not-allowed;transform:none;box-shadow:none;}
-
-/* EMPTY STATE */
-.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:64px 20px;text-align:center;}
-.empty-state.hidden{display:none;}
-.empty-icon{font-size:32px;opacity:.4;}
-.empty-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:var(--ink-mid);}
-.empty-sub{font-size:13px;color:var(--ink-light);max-width:280px;line-height:1.6;}
-
-/* LOADING */
-.loading-overlay{display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:60px 20px;}
-.loading-overlay.active{display:flex;}
-.loading-spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
-.loading-steps{display:flex;flex-direction:column;gap:8px;min-width:220px;}
-.loading-step{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-light);transition:color .3s;}
-.loading-step.active{color:var(--ink-mid);}
-.loading-step.done{color:var(--up);}
-.step-dot{width:6px;height:6px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .3s;}
-.loading-step.active .step-dot{background:var(--red);animation:pulse .8s ease infinite;}
-.loading-step.done .step-dot{background:var(--up);}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
-
-/* RESULTS */
-.results-area.hidden{display:none;}
-
-/* KPI STRIP */
-.kpi-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:20px;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:28px 24px 22px;box-shadow:0 1px 4px rgba(0,0,0,.04);animation:fadeUp .4s ease both;}
-.kpi-card:nth-child(1){animation-delay:.05s;}
-.kpi-card:nth-child(2){animation-delay:.12s;}
-.kpi-label{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:var(--ink);margin-bottom:14px;line-height:1.2;letter-spacing:-.01em;}
-.kpi-val{font-family:'Playfair Display',serif;font-size:52px;font-weight:400;color:var(--ink);line-height:1;margin-bottom:6px;letter-spacing:-.02em;}
-.kpi-trend{display:inline-flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:16px;font-weight:500;padding:5px 12px;border-radius:4px;margin-top:12px;}
-.kpi-trend.up{background:var(--up-bg);color:var(--up);}
-.kpi-trend.down{background:var(--down-bg);color:var(--down);}
-
-/* INSIGHTS */
-.insights-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:22px;box-shadow:0 1px 4px rgba(0,0,0,.04);animation:fadeUp .4s ease .18s both;}
-.insights-header{display:flex;align-items:center;gap:8px;margin-bottom:18px;}
-.insights-icon{width:22px;height:22px;border-radius:4px;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
-.insights-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:400;color:var(--ink);}
-.insight-row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--bg);}
-.insight-row:first-of-type{padding-top:0;}
-.insight-row:last-of-type{border-bottom:none;padding-bottom:0;}
-.insight-badge{flex-shrink:0;width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px;}
-.insight-badge.pos{background:#E8F1EB;}
-.insight-badge.neg{background:var(--red-light);}
-.insight-badge.neutral{background:var(--bg);}
-.insight-text{font-size:13.5px;color:var(--ink);line-height:1.5;margin-bottom:3px;}
-.insight-metric{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-light);letter-spacing:.02em;}
-
-@media (max-width:700px){
-  .topbar-label,.topbar-sep{display:none;}
-  .filter-controls{gap:12px;}
-  .filter-divider{display:none;}
-  .filter-group{width:100%;}
-  .filter-select{width:100%;}
-  .concept-toggles{width:100%;}
-  .concept-btn{flex:1;text-align:center;padding:8px 4px;font-size:11.5px;}
-  .apply-btn{width:80%;}
-  .kpi-strip{grid-template-columns:1fr 1fr;gap:10px;}
-  .kpi-card{padding:20px 16px 16px;}
-  .kpi-val{font-size:38px;}
-  .kpi-label{font-size:15px;}
+/* ── TOPBAR ── */
+.topbar {
+  height: 56px;
+  background: var(--card);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 14px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
 }
-@media (max-width:420px){
-  .main{padding:14px 12px 48px;}
-  .kpi-val{font-size:30px;}
-  .kpi-label{font-size:14px;}
+.topbar-logo { height: 22px; width: auto; display: block; }
+.topbar-sep { width: 1px; height: 20px; background: var(--rule); flex-shrink: 0; }
+.topbar-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.topbar-pill {
+  margin-left: auto;
+  background: var(--red-light);
+  color: var(--red);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── MAIN ── */
+.main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* ── PAGE HEADER ── */
+.page-header { margin-bottom: 24px; }
+.page-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--ink); line-height: 1; margin-bottom: 6px; }
+.page-subtitle { font-size: 13px; color: var(--ink-light); }
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+}
+.filter-controls { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.filter-group { display: flex; flex-direction: column; gap: 5px; }
+.filter-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-light);
+  font-weight: 500;
+}
+.filter-select {
+  padding: 9px 36px 9px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%235a5a5a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color 0.15s;
+  min-width: 164px;
+}
+.filter-select:hover { border-color: var(--red-muted); }
+.filter-select:focus { outline: none; border-color: var(--red); }
+.filter-divider { width: 1px; height: 40px; background: var(--rule); flex-shrink: 0; align-self: center; }
+.concept-toggles { display: flex; gap: 4px; flex-wrap: wrap; }
+.concept-btn {
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  cursor: pointer;
+  background: var(--bg);
+  color: var(--ink-mid);
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+.concept-btn:hover { border-color: var(--red-muted); color: var(--red); }
+.concept-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+.filter-apply-row { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; justify-content: center; }
+.apply-btn {
+  padding: 10px 48px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.01em;
+}
+.apply-btn:hover { background: #333; transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+.apply-btn:active { transform: translateY(0); }
+.apply-btn:disabled { background: var(--ink-light); cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── EMPTY STATE ── */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 72px 20px; text-align: center; }
+.empty-state.hidden { display: none; }
+.empty-icon { font-size: 28px; opacity: 0.3; }
+.empty-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: var(--ink-mid); }
+.empty-sub { font-size: 13px; color: var(--ink-light); max-width: 300px; line-height: 1.6; }
+
+/* ── LOADING ── */
+.loading-overlay { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 64px 20px; }
+.loading-overlay.active { display: flex; }
+.loading-spinner { width: 34px; height: 34px; border: 2px solid var(--rule); border-top-color: var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-steps { display: flex; flex-direction: column; gap: 10px; min-width: 230px; }
+.loading-step { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-light); transition: color 0.3s; }
+.loading-step.active { color: var(--ink-mid); }
+.loading-step.done { color: var(--up); }
+.step-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rule); flex-shrink: 0; transition: background 0.3s; }
+.loading-step.active .step-dot { background: var(--red); animation: pulse 0.8s ease infinite; }
+.loading-step.done .step-dot { background: var(--up); }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* ── RESULTS ── */
+.results-area.hidden { display: none; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── KPI STRIP ── */
+.kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.4s ease both;
+  transition: box-shadow 0.15s, transform 0.15s;
+  cursor: default;
+}
+.kpi-card:nth-child(1) { animation-delay: 0.05s; }
+.kpi-card:nth-child(2) { animation-delay: 0.12s; }
+.kpi-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); transform: translateY(-1px); }
+.kpi-top-label { display: flex; align-items: center; gap: 7px; margin-bottom: 14px; }
+.kpi-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.kpi-metric-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mid);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.kpi-bench-block { margin-bottom: 4px; }
+.kpi-bench-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-light);
+  font-weight: 500;
+  margin-bottom: 1px;
+}
+.kpi-big-number {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 44px;
+  font-weight: bold;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+.kpi-trend-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 10px;
+}
+.kpi-trend-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-light);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.kpi-trend-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.kpi-trend-value.up { background: var(--up-bg); color: var(--up); }
+.kpi-trend-value.down { background: var(--down-bg); color: var(--down); }
+.kpi-context { font-size: 12.5px; color: var(--ink-mid); line-height: 1.45; }
+
+/* ── INSIGHTS ── */
+.insights-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 22px 24px;
+  animation: fadeUp 0.4s ease 0.18s both;
+}
+.insights-header { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.insights-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--red-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.insights-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; color: var(--ink); }
+.insight-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--bg); }
+.insight-item:first-of-type { padding-top: 0; }
+.insight-item:last-of-type { border-bottom: none; padding-bottom: 0; }
+.insight-badge {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  margin-top: 1px;
+  font-weight: 600;
+}
+.insight-badge.positive { background: var(--up-bg); color: var(--up); }
+.insight-badge.negative { background: var(--red-light); color: var(--red); }
+.insight-badge.neutral { background: var(--bg); color: var(--ink-mid); }
+.insight-text { font-size: 13.5px; color: var(--ink); line-height: 1.5; margin-bottom: 4px; }
+.insight-metric { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-light); letter-spacing: 0.02em; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .topbar-label, .topbar-sep { display: none; }
+  .filter-controls { gap: 12px; }
+  .filter-divider { display: none; }
+  .filter-group { width: 100%; }
+  .filter-select { width: 100%; }
+  .concept-toggles { width: 100%; }
+  .concept-btn { flex: 1; text-align: center; padding: 8px 4px; font-size: 11.5px; }
+  .apply-btn { width: 80%; }
+  .kpi-strip { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-card { padding: 16px 14px 14px; }
+  .kpi-big-number { font-size: 34px; }
+}
+@media (max-width: 420px) {
+  .main { padding: 16px 12px 48px; }
+  .kpi-big-number { font-size: 28px; }
 }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="logo">The Comp Set</div>
+  <img src="logo.svg" alt="The Comp Set" class="topbar-logo">
   <div class="topbar-sep"></div>
   <div class="topbar-label">Rent PSF Benchmarking</div>
   <div class="topbar-pill">Underwriting Tool</div>
 </div>
 
 <div class="main">
+
+  <div class="page-header">
+    <div class="page-title">Rent PSF Benchmarking</div>
+    <div class="page-subtitle">Restaurant revenue benchmarks to inform commercial lease underwriting</div>
+  </div>
 
   <div class="filter-bar">
     <div class="filter-controls">
@@ -257,8 +446,8 @@ function runLoading(callback) {
   btn.disabled = true;
   btn.textContent = "Running…";
 
-  var starts  = [0,    900,  1700];
-  var ends    = [800,  1600, 2400];
+  var starts = [0,    900,  1700];
+  var ends   = [800,  1600, 2400];
 
   ids.forEach(function(id, i) {
     setTimeout(function(){ document.getElementById(id).classList.add("active"); }, starts[i]);
@@ -280,16 +469,26 @@ function renderKPI() {
   var upDown2 = d.checkYoy >= 0 ? "up" : "down";
   var arrow2  = d.checkYoy >= 0 ? "↑" : "↓";
 
+  var ctx1 = d.revPSF >= 500 ? "Strong revenue per square foot — supports higher rent premiums in this segment." :
+             d.revPSF >= 350 ? "Solid revenue per square foot for this market and concept type." :
+                               "Moderate revenue per square foot — underwrite rent conservatively.";
+  var ctx2 = state.concept === "Fine Dining" ? "High per-cover spend supports rent premiums — guests carry strong pricing power." :
+             state.concept === "Full Service" ? "Mid-market check average. Account for lunch vs. dinner check variance in underwriting." :
+                                               "Lower check average offset by high throughput volume. Prioritize foot-traffic locations.";
+
   var html = "";
   html += "<div class='kpi-card'>";
-  html += "<div class='kpi-label'>Median Revenue PSF</div>";
-  html += "<div class='kpi-val'>$" + d.revPSF + "</div>";
-  html += "<div class='kpi-trend " + upDown1 + "'>" + arrow1 + " " + fmtPct(d.revYoy) + "</div>";
+  html += "<div class='kpi-top-label'><div class='kpi-dot'></div><div class='kpi-metric-name'>Median Revenue PSF</div></div>";
+  html += "<div class='kpi-bench-block'><div class='kpi-bench-label'>Benchmark</div><div class='kpi-big-number'>$" + d.revPSF + "</div></div>";
+  html += "<div class='kpi-trend-block'><div class='kpi-trend-label'>YoY Growth</div><div class='kpi-trend-value " + upDown1 + "'>" + arrow1 + " " + fmtPct(d.revYoy) + "</div></div>";
+  html += "<div class='kpi-context'>" + ctx1 + "</div>";
   html += "</div>";
+
   html += "<div class='kpi-card'>";
-  html += "<div class='kpi-label'>Avg Check (Per Person)</div>";
-  html += "<div class='kpi-val'>$" + d.checkAvg + "</div>";
-  html += "<div class='kpi-trend " + upDown2 + "'>" + arrow2 + " " + fmtPct(d.checkYoy) + "</div>";
+  html += "<div class='kpi-top-label'><div class='kpi-dot'></div><div class='kpi-metric-name'>Avg Check (Per Person)</div></div>";
+  html += "<div class='kpi-bench-block'><div class='kpi-bench-label'>Benchmark</div><div class='kpi-big-number'>$" + d.checkAvg + "</div></div>";
+  html += "<div class='kpi-trend-block'><div class='kpi-trend-label'>YoY Growth</div><div class='kpi-trend-value " + upDown2 + "'>" + arrow2 + " " + fmtPct(d.checkYoy) + "</div></div>";
+  html += "<div class='kpi-context'>" + ctx2 + "</div>";
   html += "</div>";
 
   document.getElementById("kpi-strip").innerHTML = html;
@@ -302,33 +501,33 @@ function renderInsights() {
   var rows = [];
 
   if (d.revYoy >= 5) {
-    rows.push({ type:"pos", icon:"↑", text:"Revenue PSF is growing strongly in <strong>" + nbLabel + "</strong> for " + concept + " operators, signaling healthy demand and limited supply.", metric:"Revenue PSF: $" + d.revPSF + " · +" + d.revYoy.toFixed(1) + "% YoY" });
+    rows.push({ type:"positive", badge:"✓", text:"Revenue PSF is growing strongly in <strong>" + nbLabel + "</strong> for " + concept + " operators, signaling healthy demand and limited supply.", metric:"Revenue PSF: $" + d.revPSF + " · +" + d.revYoy.toFixed(1) + "% YoY" });
   } else if (d.revYoy >= 2) {
-    rows.push({ type:"pos", icon:"↑", text:"Revenue PSF is on a steady upward trend for <strong>" + concept + "</strong> in " + nbLabel + ", keeping pace with broader market growth.", metric:"Revenue PSF: $" + d.revPSF + " · +" + d.revYoy.toFixed(1) + "% YoY" });
+    rows.push({ type:"positive", badge:"✓", text:"Revenue PSF is on a steady upward trend for <strong>" + concept + "</strong> in " + nbLabel + ", keeping pace with broader market growth.", metric:"Revenue PSF: $" + d.revPSF + " · +" + d.revYoy.toFixed(1) + "% YoY" });
   } else {
-    rows.push({ type:"neutral", icon:"→", text:"Revenue PSF growth is modest for <strong>" + concept + "</strong> in " + nbLabel + ". Consider pricing rent conservatively against current trends.", metric:"Revenue PSF: $" + d.revPSF + " · +" + d.revYoy.toFixed(1) + "% YoY" });
+    rows.push({ type:"neutral", badge:"→", text:"Revenue PSF growth is modest for <strong>" + concept + "</strong> in " + nbLabel + ". Consider pricing rent conservatively against current trends.", metric:"Revenue PSF: $" + d.revPSF + " · +" + d.revYoy.toFixed(1) + "% YoY" });
   }
 
   if (concept === "Fine Dining") {
-    rows.push({ type:"pos", icon:"$", text:"High average check of <strong>$" + d.checkAvg + "/cover</strong> supports rent premiums in this segment — guests are less price-sensitive and operators carry meaningful pricing power.", metric:"Avg Check: $" + d.checkAvg + " · +" + d.checkYoy.toFixed(1) + "% YoY" });
+    rows.push({ type:"positive", badge:"✓", text:"High average check of <strong>$" + d.checkAvg + "/cover</strong> supports rent premiums in this segment — guests are less price-sensitive and operators carry meaningful pricing power.", metric:"Avg Check: $" + d.checkAvg + " · +" + d.checkYoy.toFixed(1) + "% YoY" });
   } else if (concept === "Full Service") {
-    rows.push({ type:"neutral", icon:"$", text:"Average check of <strong>$" + d.checkAvg + "/cover</strong> reflects mid-market full service positioning. Underwriting should account for lunch vs. dinner check variance.", metric:"Avg Check: $" + d.checkAvg + " · +" + d.checkYoy.toFixed(1) + "% YoY" });
+    rows.push({ type:"neutral", badge:"→", text:"Average check of <strong>$" + d.checkAvg + "/cover</strong> reflects mid-market full service positioning. Underwriting should account for lunch vs. dinner check variance.", metric:"Avg Check: $" + d.checkAvg + " · +" + d.checkYoy.toFixed(1) + "% YoY" });
   } else {
-    rows.push({ type:"neutral", icon:"$", text:"Check average of <strong>$" + d.checkAvg + "/cover</strong> is typical for " + concept + ". High-volume throughput is the primary revenue driver — prioritize high foot-traffic locations.", metric:"Avg Check: $" + d.checkAvg + " · +" + d.checkYoy.toFixed(1) + "% YoY" });
+    rows.push({ type:"neutral", badge:"→", text:"Check average of <strong>$" + d.checkAvg + "/cover</strong> is typical for " + concept + ". High-volume throughput is the primary revenue driver — prioritize high foot-traffic locations.", metric:"Avg Check: $" + d.checkAvg + " · +" + d.checkYoy.toFixed(1) + "% YoY" });
   }
 
   if (d.checkYoy > d.revYoy) {
-    rows.push({ type:"pos", icon:"↑", text:"Check average is growing faster than Revenue PSF, suggesting operators are <strong>driving revenue through pricing</strong> rather than cover count growth.", metric:"Check YoY: +" + d.checkYoy.toFixed(1) + "% vs. Revenue YoY: +" + d.revYoy.toFixed(1) + "%" });
+    rows.push({ type:"positive", badge:"✓", text:"Check average is growing faster than Revenue PSF, suggesting operators are <strong>driving revenue through pricing</strong> rather than cover count growth.", metric:"Check YoY: +" + d.checkYoy.toFixed(1) + "% vs. Revenue YoY: +" + d.revYoy.toFixed(1) + "%" });
   } else if (d.revYoy > d.checkYoy + 1.5) {
-    rows.push({ type:"pos", icon:"↑", text:"Revenue PSF is outpacing check growth — a <strong>volume-driven expansion</strong> with more covers, not just higher prices. Strong signal for stable rent coverage.", metric:"Revenue YoY: +" + d.revYoy.toFixed(1) + "% vs. Check YoY: +" + d.checkYoy.toFixed(1) + "%" });
+    rows.push({ type:"positive", badge:"✓", text:"Revenue PSF is outpacing check growth — a <strong>volume-driven expansion</strong> with more covers, not just higher prices. Strong signal for stable rent coverage.", metric:"Revenue YoY: +" + d.revYoy.toFixed(1) + "% vs. Check YoY: +" + d.checkYoy.toFixed(1) + "%" });
   } else {
-    rows.push({ type:"neutral", icon:"→", text:"Revenue and check average are growing in tandem — a <strong>balanced expansion</strong> between pricing and volume for " + concept + " in " + nbLabel + ".", metric:"Revenue YoY: +" + d.revYoy.toFixed(1) + "% · Check YoY: +" + d.checkYoy.toFixed(1) + "%" });
+    rows.push({ type:"neutral", badge:"→", text:"Revenue and check average are growing in tandem — a <strong>balanced expansion</strong> between pricing and volume for " + concept + " in " + nbLabel + ".", metric:"Revenue YoY: +" + d.revYoy.toFixed(1) + "% · Check YoY: +" + d.checkYoy.toFixed(1) + "%" });
   }
 
   var html = "<div class='insights-header'><div class='insights-icon'>💡</div><div class='insights-title'>Insights</div></div>";
   rows.forEach(function(r) {
-    html += "<div class='insight-row'>";
-    html += "<div class='insight-badge " + r.type + "'>" + r.icon + "</div>";
+    html += "<div class='insight-item'>";
+    html += "<div class='insight-badge " + r.type + "'>" + r.badge + "</div>";
     html += "<div><div class='insight-text'>" + r.text + "</div><div class='insight-metric'>" + r.metric + "</div></div>";
     html += "</div>";
   });
