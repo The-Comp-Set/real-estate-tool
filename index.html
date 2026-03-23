@@ -37,7 +37,7 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--i
   top: 0;
   z-index: 200;
 }
-.topbar-logo { height: 22px; width: auto; display: block; }
+.topbar-logo { height: 28px; width: auto; display: block; }
 .topbar-sep { width: 1px; height: 20px; background: var(--rule); flex-shrink: 0; }
 .topbar-label {
   font-family: 'DM Mono', monospace;
@@ -62,10 +62,10 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--i
 }
 
 /* ── MAIN ── */
-.main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+.main { max-width: 960px; margin: 0 auto; padding: 20px 24px 64px; }
 
 /* ── PAGE HEADER ── */
-.page-header { margin-bottom: 24px; }
+.page-header { margin-bottom: 16px; }
 .page-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--ink); line-height: 1; margin-bottom: 6px; }
 .page-subtitle { font-size: 13px; color: var(--ink-light); }
 
@@ -142,14 +142,14 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--i
 .apply-btn:disabled { background: var(--ink-light); cursor: not-allowed; transform: none; box-shadow: none; }
 
 /* ── EMPTY STATE ── */
-.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 72px 20px; text-align: center; }
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 40px 20px; text-align: center; }
 .empty-state.hidden { display: none; }
 .empty-icon { font-size: 28px; opacity: 0.3; }
 .empty-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: var(--ink-mid); }
 .empty-sub { font-size: 13px; color: var(--ink-light); max-width: 300px; line-height: 1.6; }
 
 /* ── LOADING ── */
-.loading-overlay { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 64px 20px; }
+.loading-overlay { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 40px 20px; }
 .loading-overlay.active { display: flex; }
 .loading-spinner { width: 34px; height: 34px; border: 2px solid var(--rule); border-top-color: var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -312,15 +312,14 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--i
 <div class="topbar">
   <img src="logo.svg" alt="The Comp Set" class="topbar-logo">
   <div class="topbar-sep"></div>
-  <div class="topbar-label">Rent PSF Benchmarking</div>
-  <div class="topbar-pill">Underwriting Tool</div>
+  <div class="topbar-label">Restaurant Market Intelligence</div>
 </div>
 
 <div class="main">
 
   <div class="page-header">
-    <div class="page-title">Rent PSF Benchmarking</div>
-    <div class="page-subtitle">Restaurant revenue benchmarks to inform commercial lease underwriting</div>
+    <div class="page-title">Restaurant Market Intelligence</div>
+    <div class="page-subtitle">The industry standard for accurate, reliable comps.</div>
   </div>
 
   <div class="filter-bar">
